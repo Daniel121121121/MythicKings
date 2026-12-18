@@ -49,8 +49,8 @@
       text-align: center;
     }
 
-    /* Language Selector Bar */
-    .lang-bar {
+    /* Translate Button & Dropdown */
+    .translate-wrapper {
       position: absolute;
       top: 16px;
       right: 20px;
@@ -60,33 +60,45 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 7px 14px;
       z-index: 100;
+      transition: border-color 0.2s ease;
     }
 
-    html[dir="rtl"] .lang-bar {
+    html[dir="rtl"] .translate-wrapper {
       right: auto;
       left: 20px;
     }
 
-    .lang-bar:hover {
+    .translate-wrapper:hover {
       border-color: var(--accent);
     }
 
-    .lang-icon {
-      font-size: 1rem;
+    .translate-label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
     }
 
-    /* Style Google Translate Dropdown */
     #google_translate_element select {
-      background: transparent;
+      background: #0f1117;
       color: var(--text);
-      border: none;
-      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       outline: none;
-      max-width: 170px;
+      max-width: 150px;
+    }
+
+    #google_translate_element select:hover {
+      border-color: var(--accent);
     }
 
     #google_translate_element select option {
@@ -251,8 +263,8 @@
 <body>
 
   <header>
-    <div class="lang-bar">
-      <span class="lang-icon">🌐</span>
+    <div class="translate-wrapper">
+      <span class="translate-label notranslate">🌐 Translate:</span>
       <div id="google_translate_element"></div>
     </div>
 
