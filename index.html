@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,14 +31,76 @@
       color: var(--text);
       line-height: 1.6;
       padding-bottom: 60px;
+      top: 0 !important;
+    }
+
+    /* Hide Google Translate top banner */
+    .goog-te-banner-frame.skiptranslate,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd {
+      display: none !important;
     }
 
     /* Header */
     header {
+      position: relative;
       background: linear-gradient(180deg, #1a1f2e 0%, var(--bg) 100%);
       border-bottom: 1px solid var(--border);
-      padding: 48px 20px 36px;
+      padding: 64px 20px 36px;
       text-align: center;
+    }
+
+    /* Language Selector Bar */
+    .lang-bar {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      z-index: 100;
+    }
+
+    html[dir="rtl"] .lang-bar {
+      right: auto;
+      left: 20px;
+    }
+
+    .lang-bar:hover {
+      border-color: var(--accent);
+    }
+
+    .lang-icon {
+      font-size: 1rem;
+    }
+
+    /* Style Google Translate Dropdown */
+    #google_translate_element select {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      max-width: 170px;
+    }
+
+    #google_translate_element select option {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .goog-te-gadget {
+      font-size: 0 !important;
+      color: transparent !important;
+    }
+
+    .goog-te-gadget .goog-te-combo {
+      margin: 0 !important;
     }
 
     .crown {
@@ -78,6 +140,7 @@
       color: #fff;
       font-weight: bold;
       font-size: 0.95rem;
+      direction: ltr;
     }
 
     .copy-btn {
@@ -159,7 +222,7 @@
     }
 
     .news-card ul {
-      margin-left: 20px;
+      margin-inline-start: 20px;
       color: #cbd2e1;
       margin-bottom: 14px;
     }
@@ -188,13 +251,18 @@
 <body>
 
   <header>
+    <div class="lang-bar">
+      <span class="lang-icon">🌐</span>
+      <div id="google_translate_element"></div>
+    </div>
+
     <span class="crown">👑</span>
-    <h1>MythicKings</h1>
+    <h1 class="notranslate">MythicKings</h1>
     <p class="subtitle">Official Server News, Patch Notes & Events</p>
 
     <div class="server-bar">
-      <span>Server IP: <span class="ip-text" id="server-ip">MythicKings.minehut.gg</span></span>
-      <button class="copy-btn" onclick="copyIP()">Copy IP</button>
+      <span>Server IP: <span class="ip-text notranslate" id="server-ip">MythicKings.minehut.gg</span></span>
+      <button class="copy-btn" id="copy-btn" onclick="copyIP()">Copy IP</button>
     </div>
   </header>
 
@@ -209,13 +277,13 @@
         <span class="tag alert">Staff Update</span>
         <span class="date">December 18, 2026</span>
       </div>
-      <h2>Staff Demotion: 1wwf111 Removed from Co-Owner</h2>
-      <p>To keep MythicKings fair and enjoyable for every player, we hold all members of our staff team to strict standards. Following confirmed evidence of Operator (OP) abuse in-game, immediate disciplinary action has been taken against <strong>1wwf111</strong>.</p>
+      <h2>Staff Demotion: <span class="notranslate">1wwf111</span> Removed from Co-Owner</h2>
+      <p>To keep <span class="notranslate">MythicKings</span> fair and enjoyable for every player, we hold all members of our staff team to strict standards. Following confirmed evidence of Operator (OP) abuse in-game, immediate disciplinary action has been taken against <strong class="notranslate">1wwf111</strong>.</p>
       <ul>
-        <li><strong>Rank Demotion:</strong> 1wwf111 has been demoted from <strong>Co-Owner</strong> down to <strong>Helper</strong>.</li>
+        <li><strong>Rank Demotion:</strong> <span class="notranslate">1wwf111</span> has been demoted from <strong>Co-Owner</strong> down to <strong>Helper</strong>.</li>
         <li><strong>Permissions Revoked:</strong> All Operator (OP) privileges and administrative commands have been permanently removed.</li>
       </ul>
-      <p>Abusing staff powers will never be tolerated on MythicKings, regardless of rank. Thank you to our community for helping us keep the server fair!</p>
+      <p>Abusing staff powers will never be tolerated on <span class="notranslate">MythicKings</span>, regardless of rank. Thank you to our community for helping us keep the server fair!</p>
       <img src="1wwf111-abuse.png" alt="Evidence of OP abuse by 1wwf111" class="news-img" />
     </article>
 
@@ -226,18 +294,39 @@
   </main>
 
   <footer>
-    &copy; 2026 MythicKings Server. All rights reserved.
+    &copy; 2026 <span class="notranslate">MythicKings</span> Server. All rights reserved.
   </footer>
 
   <script>
     function copyIP() {
       const ip = document.getElementById('server-ip').innerText;
       navigator.clipboard.writeText(ip);
-      const btn = document.querySelector('.copy-btn');
+      const btn = document.getElementById('copy-btn');
+      const originalText = btn.innerText;
       btn.innerText = 'Copied!';
-      setTimeout(() => { btn.innerText = 'Copy IP'; }, 2000);
+      setTimeout(() => { btn.innerText = originalText; }, 2000);
     }
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    // Automatically flip page direction (RTL/LTR) when Hebrew, Arabic, Persian, or Urdu is selected
+    const rtlLanguages = ['iw', 'he', 'ar', 'fa', 'ur'];
+    const observer = new MutationObserver(() => {
+      const lang = document.documentElement.lang;
+      if (rtlLanguages.includes(lang)) {
+        document.documentElement.dir = 'rtl';
+      } else {
+        document.documentElement.dir = 'ltr';
+      }
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   </script>
+  <script src="https://google.com"></script>
 
 </body>
 </html>
