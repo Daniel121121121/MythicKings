@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MythicKings — Server News & Updates</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181c26;
+      --border: #2a3142;
+      --accent: #f5b942;
+      --accent-glow: rgba(245, 185, 66, 0.25);
+      --text: #e6e9f0;
+      --muted: #949eb3;
+      --tag-update: #3b82f6;
+      --tag-event: #a855f7;
+      --tag-patch: #10b981;
+      --tag-alert: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, #1a1f2e 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 20px 36px;
+      text-align: center;
+    }
+
+    .crown {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      letter-spacing: 1px;
+      color: var(--accent);
+      text-shadow: 0 0 20px var(--accent-glow);
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 1.05rem;
+    }
+
+    .server-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .ip-text {
+      font-family: monospace;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .copy-btn {
+      background: var(--accent);
+      color: #111;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: transform 0.1s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* News Container */
+    main {
+      max-width: 760px;
+      margin: 36px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .news-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s ease;
+    }
+
+    .news-card:hover {
+      border-color: var(--accent);
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .tag.update { background: var(--tag-update); }
+    .tag.event { background: var(--tag-event); }
+    .tag.patch { background: var(--tag-patch); }
+    .tag.alert { background: var(--tag-alert); }
+
+    .date {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .news-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .news-card p {
+      color: #cbd2e1;
+      margin-bottom: 12px;
+    }
+
+    .news-card ul {
+      margin-left: 20px;
+      color: #cbd2e1;
+      margin-bottom: 14px;
+    }
+
+    .news-card li {
+      margin-bottom: 6px;
+    }
+
+    .news-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="crown">👑</span>
+    <h1>MythicKings</h1>
+    <p class="subtitle">Official Server News, Patch Notes & Events</p>
+
+    <div class="server-bar">
+      <span>Server IP: <span class="ip-text" id="server-ip">MythicKings.minehut.gg</span></span>
+      <button class="copy-btn" onclick="copyIP()">Copy IP</button>
+    </div>
+  </header>
+
+  <main id="news-feed">
+
+    <!-- ======================================================= -->
+    <!-- 👇 PASTE NEW NEWS POSTS RIGHT BELOW THIS LINE 👇        -->
+    <!-- ======================================================= -->
+
+    <article class="news-card">
+      <div class="news-meta">
+        <span class="tag alert">Staff Update</span>
+        <span class="date">December 18, 2026</span>
+      </div>
+      <h2>Staff Demotion: 1wwf111 Removed from Co-Owner</h2>
+      <p>To keep MythicKings fair and enjoyable for every player, we hold all members of our staff team to strict standards. Following confirmed evidence of Operator (OP) abuse in-game, immediate disciplinary action has been taken against <strong>1wwf111</strong>.</p>
+      <ul>
+        <li><strong>Rank Demotion:</strong> 1wwf111 has been demoted from <strong>Co-Owner</strong> down to <strong>Helper</strong>.</li>
+        <li><strong>Permissions Revoked:</strong> All Operator (OP) privileges and administrative commands have been permanently removed.</li>
+      </ul>
+      <p>Abusing staff powers will never be tolerated on MythicKings, regardless of rank. Thank you to our community for helping us keep the server fair!</p>
+      <img src="1wwf111-abuse.png" alt="Evidence of OP abuse by 1wwf111" class="news-img" />
+    </article>
+
+    <!-- ======================================================= -->
+    <!-- 👆 END OF NEWS POSTS 👆                                 -->
+    <!-- ======================================================= -->
+
+  </main>
+
+  <footer>
+    &copy; 2026 MythicKings Server. All rights reserved.
+  </footer>
+
+  <script>
+    function copyIP() {
+      const ip = document.getElementById('server-ip').innerText;
+      navigator.clipboard.writeText(ip);
+      const btn = document.querySelector('.copy-btn');
+      btn.innerText = 'Copied!';
+      setTimeout(() => { btn.innerText = 'Copy IP'; }, 2000);
+    }
+  </script>
+
+</body>
+</html>
