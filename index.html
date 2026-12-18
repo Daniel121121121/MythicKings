@@ -31,13 +31,6 @@
       color: var(--text);
       line-height: 1.6;
       padding-bottom: 60px;
-      top: 0 !important;
-    }
-
-    /* Hide Google Translate top banner */
-    .goog-te-banner-frame.skiptranslate,
-    .VIpgJd-ZVi9od-ORHb-OEVmcd {
-      display: none !important;
     }
 
     /* Header */
@@ -49,7 +42,7 @@
       text-align: center;
     }
 
-    /* Translate Button & Dropdown */
+    /* Language Selector */
     .translate-wrapper {
       position: absolute;
       top: 16px;
@@ -78,41 +71,28 @@
       font-size: 0.85rem;
       font-weight: bold;
       color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       white-space: nowrap;
     }
 
-    #google_translate_element select {
+    .lang-select {
       background: #0f1117;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.82rem;
+      padding: 4px 12px;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       outline: none;
-      max-width: 160px;
     }
 
-    #google_translate_element select:hover {
+    .lang-select:hover, .lang-select:focus {
       border-color: var(--accent);
     }
 
-    #google_translate_element select option {
+    .lang-select option {
       background: var(--card);
       color: var(--text);
-    }
-
-    .goog-te-gadget {
-      font-size: 0 !important;
-      color: transparent !important;
-    }
-
-    .goog-te-gadget .goog-te-combo {
-      margin: 0 !important;
     }
 
     .crown {
@@ -264,16 +244,32 @@
 
   <header>
     <div class="translate-wrapper">
-      <span class="translate-label notranslate">🌐 Translate:</span>
-      <div id="google_translate_element"></div>
+      <span class="translate-label">🌐 Language:</span>
+      <select class="lang-select" id="lang-select" onchange="changeLanguage(this.value)">
+        <option value="en">🇺🇸 English</option>
+        <option value="he">🇮🇱 עברית (Hebrew)</option>
+        <option value="ar">🇸🇦 العربية (Arabic)</option>
+        <option value="es">🇪🇸 Español (Spanish)</option>
+        <option value="ru">🇷🇺 Русский (Russian)</option>
+        <option value="fr">🇫🇷 Français (French)</option>
+        <option value="de">🇩🇪 Deutsch (German)</option>
+        <option value="pt">🇧🇷 Português (Portuguese)</option>
+        <option value="tr">🇹🇷 Türkçe (Turkish)</option>
+        <option value="it">🇮🇹 Italiano (Italian)</option>
+        <option value="pl">🇵🇱 Polski (Polish)</option>
+        <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+        <option value="ko">🇰🇷 한국어 (Korean)</option>
+        <option value="ja">🇯🇵 日本語 (Japanese)</option>
+        <option value="zh">🇨🇳 中文 (Chinese)</option>
+      </select>
     </div>
 
     <span class="crown">👑</span>
-    <h1 class="notranslate">MythicKings</h1>
-    <p class="subtitle">Official Server News, Patch Notes & Events</p>
+    <h1>MythicKings</h1>
+    <p class="subtitle" id="t-subtitle">Official Server News, Patch Notes & Events</p>
 
     <div class="server-bar">
-      <span>Server IP: <span class="ip-text notranslate" id="server-ip">MythicKings.minehut.gg</span></span>
+      <span><span id="t-ip-label">Server IP:</span> <span class="ip-text" id="server-ip">MythicKings.minehut.gg</span></span>
       <button class="copy-btn" id="copy-btn" onclick="copyIP()">Copy IP</button>
     </div>
   </header>
@@ -286,16 +282,16 @@
 
     <article class="news-card">
       <div class="news-meta">
-        <span class="tag alert">Staff Update</span>
-        <span class="date">December 18, 2026</span>
+        <span class="tag alert" id="t-tag-1">Staff Update</span>
+        <span class="date" id="t-date-1">December 18, 2026</span>
       </div>
-      <h2>Staff Demotion: <span class="notranslate">1wwf111</span> Removed from Co-Owner</h2>
-      <p>To keep <span class="notranslate">MythicKings</span> fair and enjoyable for every player, we hold all members of our staff team to strict standards. Following confirmed evidence of Operator (OP) abuse in-game, immediate disciplinary action has been taken against <strong class="notranslate">1wwf111</strong>.</p>
+      <h2 id="t-title-1">Staff Demotion: 1wwf111 Removed from Co-Owner</h2>
+      <p id="t-p1-1">To keep MythicKings fair and enjoyable for every player, we hold all members of our staff team to strict standards. Following confirmed evidence of Operator (OP) abuse in-game, immediate disciplinary action has been taken against <strong>1wwf111</strong>.</p>
       <ul>
-        <li><strong>Rank Demotion:</strong> <span class="notranslate">1wwf111</span> has been demoted from <strong>Co-Owner</strong> down to <strong>Helper</strong>.</li>
-        <li><strong>Permissions Revoked:</strong> All Operator (OP) privileges and administrative commands have been permanently removed.</li>
+        <li id="t-li1-1"><strong>Rank Demotion:</strong> 1wwf111 has been demoted from <strong>Co-Owner</strong> down to <strong>Helper</strong>.</li>
+        <li id="t-li2-1"><strong>Permissions Revoked:</strong> All Operator (OP) privileges and administrative commands have been permanently removed.</li>
       </ul>
-      <p>Abusing staff powers will never be tolerated on <span class="notranslate">MythicKings</span>, regardless of rank. Thank you to our community for helping us keep the server fair!</p>
+      <p id="t-p2-1">Abusing staff powers will never be tolerated on MythicKings, regardless of rank. Thank you to our community for helping us keep the server fair!</p>
       <img src="1wwf111-abuse.png" alt="Evidence of OP abuse by 1wwf111" class="news-img" />
     </article>
 
@@ -305,40 +301,35 @@
 
   </main>
 
-  <footer>
-    &copy; 2026 <span class="notranslate">MythicKings</span> Server. All rights reserved.
+  <footer id="t-footer">
+    &copy; 2026 MythicKings Server. All rights reserved.
   </footer>
 
   <script>
-    function copyIP() {
-      const ip = document.getElementById('server-ip').innerText;
-      navigator.clipboard.writeText(ip);
-      const btn = document.getElementById('copy-btn');
-      const originalText = btn.innerText;
-      btn.innerText = 'Copied!';
-      setTimeout(() => { btn.innerText = originalText; }, 2000);
-    }
-
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
-
-    // Automatically flip page direction (RTL/LTR) when Hebrew, Arabic, Persian, or Urdu is selected
-    const rtlLanguages = ['iw', 'he', 'ar', 'fa', 'ur'];
-    const observer = new MutationObserver(() => {
-      const lang = document.documentElement.lang;
-      if (rtlLanguages.includes(lang)) {
-        document.documentElement.dir = 'rtl';
-      } else {
-        document.documentElement.dir = 'ltr';
-      }
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  </script>
-  <script src="https://google.com"></script>
-
-</body>
-</html>
+    const translations = {
+      en: {
+        dir: "ltr",
+        subtitle: "Official Server News, Patch Notes & Events",
+        ipLabel: "Server IP:",
+        copy: "Copy IP",
+        copied: "Copied!",
+        footer: "© 2026 MythicKings Server. All rights reserved.",
+        tag1: "Staff Update",
+        date1: "December 18, 2026",
+        title1: "Staff Demotion: 1wwf111 Removed from Co-Owner",
+        p1_1: "To keep MythicKings fair and enjoyable for every player, we hold all members of our staff team to strict standards. Following confirmed evidence of Operator (OP) abuse in-game, immediate disciplinary action has been taken against <strong>1wwf111</strong>.",
+        li1_1: "<strong>Rank Demotion:</strong> 1wwf111 has been demoted from <strong>Co-Owner</strong> down to <strong>Helper</strong>.",
+        li2_1: "<strong>Permissions Revoked:</strong> All Operator (OP) privileges and administrative commands have been permanently removed.",
+        p2_1: "Abusing staff powers will never be tolerated on MythicKings, regardless of rank. Thank you to our community for helping us keep the server fair!"
+      },
+      he: {
+        dir: "rtl",
+        subtitle: "חדשות השרת הרשמיות, עדכונים ואירועים",
+        ipLabel: "כתובת השרת:",
+        copy: "העתק IP",
+        copied: "הועתק!",
+        footer: "© 2026 שרת MythicKings. כל הזכויות שמורות.",
+        tag1: "עדכון צוות",
+        date1: "18 בדצמבר 2026",
+        title1: "הורדה בדרגה בצוות: 1wwf111 הוסר מתפקיד Co-Owner",
+        p1_1: "כדי לשמור על MythicKings הוגן ומהנה עבור כל השחקנים, אנו מציבים סטנדרטים מחמירים לכל חברי הצוות שלנו. בעקבות הוכחות ברורות לניצול לרעה של הרשאות OP במשחק, ננקטו צעדים מיידיים נגד <strong>1wwf111</strong>.",
